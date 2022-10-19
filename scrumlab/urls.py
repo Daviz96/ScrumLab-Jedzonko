@@ -16,11 +16,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from jedzonko.views import IndexView, RecipesView
+from jedzonko.views import IndexView, RecipesView, DashboardView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', IndexView.as_view()),
-    path('recipe/list/', RecipesView.as_view(), name='app-views-recipe-list'),
+    path('/', IndexView.as_view()),
+    path('main/', DashboardView.as_view()),
+    path('recipe/list/', RecipesView.as_view(), name='app-views-recipe-list')
 
 ]
