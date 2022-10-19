@@ -20,6 +20,6 @@ from jedzonko.views import IndexView, DashboardView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('index/', IndexView.as_view()),
+    path('/', IndexView.as_view()),
     path('main/', DashboardView.as_view())
 ]
