@@ -1,6 +1,6 @@
 from datetime import datetime
-
-from django.shortcuts import render
+from .models import Receipe
+from django.shortcuts import render, redirect
 from django.views import View
 from django.http import HttpResponse
 
@@ -25,3 +25,29 @@ class DashboardView(View):
     def get(self, request):
         return render(request, "dashboard.html")
 
+class RecipeAdd(View):
+    def get(self, request):
+        return render(request, "app-add-recipe.html")
+
+    def post(self, request):
+        name = request.POST.get("name")
+        ingredients = request.POST.get("ingredients")
+        description = request.POST.get("description")
+        preparation_time = request.POST.get("preparation_time")
+
+        if not name:
+            message = f"Wypełnij poprawnie wszystkie pola"
+            return render(request, "app-add-recipe.html", {"message": message})
+        if not ingredients:
+            message = f"Wypełnij poprawnie wszystkie pola"
+            return render(request, "app-add-recipe.html", {"message": message})
+        if not description:
+            message = f"Wypełnij poprawnie wszystkie pola"
+            return render(request, "app-add-recipe.html", {"message": message})
+        if not preparation_time:
+            message = f"Wypełnij poprawnie wszystkie pola"
+            return render(request, "app-add-recipe.html", {"message": message})
+
+        time_to_preparation = int(preparation_time)
+        new_recipe = Receipe.objects.create(name=name, ingredients=ingredients, description=description, preparation_time=time_to_preparation)
+        return redirect("app-views-recipe-list")
