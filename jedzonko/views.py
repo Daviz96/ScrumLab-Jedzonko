@@ -3,7 +3,13 @@ from random import shuffle
 
 from django.shortcuts import render
 from django.views import View
+from django.http import HttpResponse
 from jedzonko.models import Receipe
+
+
+class EmptyHtml(View):
+    def get(self, request, **kwargs):
+        return HttpResponse("EMPTY HTML")
 
 
 class IndexView(View):
