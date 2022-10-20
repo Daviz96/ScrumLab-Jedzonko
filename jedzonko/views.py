@@ -5,7 +5,7 @@ from django.shortcuts import render
 from .models import Receipe
 from django.shortcuts import render, redirect
 from django.views import View
-from jedzonko.models import Receipe
+from jedzonko.models import Receipe, Plan
 from django.http import HttpResponse
 
 
