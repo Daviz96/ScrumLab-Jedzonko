@@ -24,7 +24,8 @@ class RecipesView(View):
 class DashboardView(View):
     def get(self, request):
         amount_of_recipe = Receipe.objects.all().count()
-        return render(request, "dashboard.html", context={"amount_of_recipe" : amount_of_recipe})
+        amount_of_plan = Plan.objects.all().count()
+        return render(request, "dashboard.html", context={"amount_of_recipe": amount_of_recipe, "amount_of_plan": amount_of_plan})
 
 class RecipeAdd(View):
     def get(self, request):
