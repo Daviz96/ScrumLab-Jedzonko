@@ -2,7 +2,6 @@ from django.db import models
 from django.utils import timezone
 
 
-
 class Receipe(models.Model):
     id = models.BigAutoField(primary_key=True)
     name = models.CharField(max_length=255)
