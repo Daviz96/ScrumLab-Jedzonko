@@ -1,7 +1,11 @@
 from datetime import datetime
+from random import shuffle
+
+from django.shortcuts import render
 from .models import Receipe
 from django.shortcuts import render, redirect
 from django.views import View
+from jedzonko.models import Receipe
 from django.http import HttpResponse
 
 
@@ -12,7 +16,11 @@ class EmptyHtml(View):
 
 class IndexView(View):
     def get(self, request):
-        ctx = {"actual_date": datetime.now()}
+        recipes = list(Receipe.objects.all())
+        shuffle(recipes)
+        ctx = {"actual_date": datetime.now(),
+               "recipes": recipes[0:3]}
+
         return render(request, "index.html", ctx)
 
 
@@ -25,6 +33,7 @@ class DashboardView(View):
     def get(self, request):
         amount_of_recipe = Receipe.objects.all().count()
         return render(request, "dashboard.html", context={"amount_of_recipe" : amount_of_recipe})
+
 
 class RecipeAdd(View):
     def get(self, request):
