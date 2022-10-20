@@ -1,6 +1,7 @@
 from django.db import models
 import datetime
 
+
 class Receipe(models.Model):
     id = models.BigAutoField(primary_key=True)
     name = models.CharField(max_length=255)
@@ -10,4 +11,28 @@ class Receipe(models.Model):
     updated = models.DateField(default=datetime.datetime.now())
     preparation_time = models.IntegerField()
     votes = models.IntegerField(default=0)
+
+
+class Plan(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255)
+    description = models.TextField()
+    created = models.DateField(default=datetime.datetime.now())
+
+
+class DayName(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    day_name = models.CharField(max_length=16)
+    order = models.IntegerField()
+
+
+class RecipePlan(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    meal_name = models.CharField(max_length=255)
+    order = models.IntegerField()
+    day_name_id = models.ForeignKey(DayName, on_delete=models.CASCADE)
+    plan_id = models.ForeignKey(Plan, on_delete=models.CASCADE)
+    recipe_id = models.ForeignKey(Receipe, on_delete=models.CASCADE)
+
+
 
