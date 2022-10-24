@@ -26,7 +26,9 @@ class IndexView(View):
 
 class RecipesView(View):
     def get(self, request):
-        return render(request, "app-recipes.html")
+        recipes = list(Receipe.objects.all())
+        recipesSortedByVotesAndDate = sorted(recipes, key=lambda recipe: (-recipe.votes, recipe.created))
+        return render(request, "app-recipes.html", context={"recipesSortedByVotesAndDate": recipesSortedByVotesAndDate})
 
 
 class DashboardView(View):

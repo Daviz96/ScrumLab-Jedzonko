@@ -35,6 +35,3 @@ class RecipePlan(models.Model):
     day_name_id = models.ForeignKey(DayName, on_delete=models.CASCADE)
     plan_id = models.ForeignKey(Plan, on_delete=models.CASCADE)
     recipe_id = models.ForeignKey(Receipe, on_delete=models.CASCADE)
-
-
-
