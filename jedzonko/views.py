@@ -45,6 +45,8 @@ class RecipeAdd(View):
         ingredients = request.POST.get("ingredients")
         description = request.POST.get("description")
         preparation_time = request.POST.get("preparation_time")
+        name_description = request.POST.get("name_description")
+
 
         if not name:
             message = f"Wypełnij poprawnie wszystkie pola"
@@ -58,7 +60,15 @@ class RecipeAdd(View):
         if not preparation_time:
             message = f"Wypełnij poprawnie wszystkie pola"
             return render(request, "app-add-recipe.html", {"message": message})
+        if not name_description:
+            message = f"Wypełnij poprawnie wszystkie pola"
+            return render(request, "app-add-recipe.html", {"message": message})
 
         time_to_preparation = int(preparation_time)
-        new_recipe = Receipe.objects.create(name=name, ingredients=ingredients, description=description, preparation_time=time_to_preparation)
+        new_recipe = Receipe.objects.create(name=name, ingredients=ingredients, description=description, preparation_time=time_to_preparation, name_description=name_description)
         return redirect("app-views-recipe-list")
+
+class RecipeShow(View):
+    def get(self, request, id):
+        recipe = Receipe.objects.get(pk=id)
+        return render(request, template_name='app-recipe-details.html', context={'recipe': [recipe]})
