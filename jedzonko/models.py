@@ -12,6 +12,7 @@ class Receipe(models.Model):
     updated = models.DateField(default=timezone.now)
     preparation_time = models.IntegerField()
     votes = models.IntegerField(default=0)
+    name_description = models.TextField()
 
 
 class Plan(models.Model):
