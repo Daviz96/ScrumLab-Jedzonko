@@ -7,7 +7,7 @@ from django.shortcuts import render, redirect
 from django.views import View
 from jedzonko.models import Receipe, Plan
 from django.http import HttpResponse
-
+from django.core.paginator import Paginator
 
 class EmptyHtml(View):
     def get(self, request, **kwargs):
@@ -72,3 +72,12 @@ class RecipeShow(View):
     def get(self, request, id):
         recipe = Receipe.objects.get(pk=id)
         return render(request, template_name='app-recipe-details.html', context={'recipe': [recipe]})
+
+class PlansView(View):
+    def get(self, request):
+        datasplan_list = list(Plan.objects.order_by('name'))
+        # return render(request, "app-schedules.html", context={"datasplan":datasplan})
+        p = Paginator(datasplan_list, 2)
+        page = request.GET.get('page')
+        plans = p.get_page(page)
+        return render(request, "app-schedules.html", context={"plans": plans})
