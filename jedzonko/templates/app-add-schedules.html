@@ -1,5 +1,8 @@
 {% extends "__base__.html" %}
 {% block content %}
+{% if message %}
+   <h3>{{ message }}</h3>
+{% endif %}
 <form action="" method="POST">
 {% csrf_token %}
 <div class="dashboard-content border-dashed p-3 m-4 view-height">

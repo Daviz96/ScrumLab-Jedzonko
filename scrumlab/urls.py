@@ -27,7 +27,7 @@ urlpatterns = [
     path('recipe/list/', RecipesView.as_view(), name='app-views-recipe-list'),
     path('recipe/add/', RecipeAdd.as_view(), name='add_recipe'),
     path('recipe/modify/<int:id>/', EmptyHtml.as_view()),
-    path('plan/<int:id>/', EmptyHtml.as_view()),
+    path('plan/<int:id>/', EmptyHtml.as_view(), name='details_plan'),
     path('plan/add/', PlanAdd.as_view(), name='add_plan'),
     path('plan/add-recipe/', EmptyHtml.as_view()),
     path('plan/list/', PlansView.as_view()),
