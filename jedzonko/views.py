@@ -104,3 +104,6 @@ class PlanAdd(View):
 class PlanAddRecipeView(View):
     def get(self, request):
         return render(request, "app-schedules-meal-recipe.html")
+
+    def post(self, request):
+        return render(request, "app-schedules-meal-recipe.html")
