@@ -8,6 +8,8 @@ from django.views import View
 from jedzonko.models import Receipe, Plan
 from django.http import HttpResponse
 
+from django.core.paginator import Paginator
+
 
 class EmptyHtml(View):
     def get(self, request, **kwargs):
@@ -26,7 +28,12 @@ class IndexView(View):
 
 class RecipesView(View):
     def get(self, request):
-        return render(request, "app-recipes.html")
+        recipes_list = list(Receipe.objects.all().order_by("created").order_by("-votes").values())
+
+        paginator = Paginator(recipes_list, 50)  # Show 50 recipes per page
+        page = request.GET.get('page')
+        recipes = paginator.get_page(page)
+        return render(request, "app-recipes.html", context={"recipes": recipes})
 
 
 class DashboardView(View):
