@@ -21,7 +21,7 @@ from jedzonko.views import IndexView, RecipesView, DashboardView, EmptyHtml, Rec
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', IndexView.as_view()),
-    path('main/', DashboardView.as_view()),
+    path('main/', DashboardView.as_view(), name='dashboard'),
     path('recipe/<int:id>/', RecipeShow.as_view(), name='details_recipe'),
     path('recipe/list/', RecipesView.as_view(), name='app-views-recipe-list'),
     path('recipe/add/', RecipeAdd.as_view(), name='add_recipe'),
