@@ -16,7 +16,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from jedzonko.views import IndexView, RecipesView, DashboardView, EmptyHtml, RecipeAdd, RecipeShow, PlansView, PlanAdd
+from jedzonko.views import IndexView, RecipesView, DashboardView, EmptyHtml, RecipeAdd, RecipeShow, PlansView, PlanAdd, PlanAddRecipeView
+
 
 
 urlpatterns = [
@@ -29,6 +30,6 @@ urlpatterns = [
     path('recipe/modify/<int:id>/', EmptyHtml.as_view()),
     path('plan/<int:id>/', EmptyHtml.as_view()),
     path('plan/add/', PlanAdd.as_view(), name='add_plan'),
-    path('plan/add-recipe/', EmptyHtml.as_view()),
+    path('plan/add-recipe/', PlanAddRecipeView.as_view(), name='plan-add-recipe-view'),
     path('plan/list/', PlansView.as_view()),
 ]
