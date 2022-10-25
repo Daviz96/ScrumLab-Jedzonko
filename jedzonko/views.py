@@ -79,3 +79,10 @@ class RecipeShow(View):
     def get(self, request, id):
         recipe = Receipe.objects.get(pk=id)
         return render(request, template_name='app-recipe-details.html', context={'recipe': [recipe]})
+
+class PlanAdd(View):
+    def get(self, request):
+        return render(request,"app-add-schedules.html")
+
+    def post(self, request):
+        return HttpResponse("Dalsza część będzie już za chwile")
