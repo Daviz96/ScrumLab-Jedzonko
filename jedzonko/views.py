@@ -82,6 +82,17 @@ class RecipeShow(View):
         recipe = Receipe.objects.get(pk=id)
         return render(request, template_name='app-recipe-details.html', context={'recipe': [recipe]})
 
+    def post(self, request, id):
+        get_id_recipe = request.POST.get("id_recipe")
+
+        if get_id_recipe is not None:
+            receipe = Receipe.objects.get(pk=get_id_recipe)
+            receipe.votes += 1
+            receipe.save()
+
+        return redirect(f"/recipe/{receipe.id}")
+
+
 
 class PlansView(View):
     def get(self, request):
