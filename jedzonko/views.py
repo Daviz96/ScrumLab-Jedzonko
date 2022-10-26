@@ -94,14 +94,16 @@ class RecipeShow(View):
 
     def post(self, request, id):
         get_id_recipe = request.POST.get("id_recipe")
+        result_voice = request.POST.get("voice")
+        recipe = Receipe.objects.get(pk=get_id_recipe)
+        if result_voice == "Polub przepis":
+            recipe.votes += 1
+            recipe.save()
+        else:
+            recipe.votes -= 1
+            recipe.save()
 
-        if get_id_recipe is not None:
-            receipe = Receipe.objects.get(pk=get_id_recipe)
-            receipe.votes += 1
-            receipe.save()
-
-        return redirect(f"/recipe/{receipe.id}")
-
+        return redirect(f"/recipe/{recipe.id}")
 
 
 class PlansView(View):

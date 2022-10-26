@@ -27,7 +27,7 @@ class DayName(models.Model):
     order = models.IntegerField()
 
 
-class RecipePlan(models.Model):
+class RecipePlan (models.Model):
     id = models.BigAutoField(primary_key=True)
     meal_name = models.CharField(max_length=255)
     order = models.IntegerField()
