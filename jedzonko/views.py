@@ -12,7 +12,6 @@ from django.http import HttpResponse
 from django.core.paginator import Paginator
 
 
-
 class EmptyHtml(View):
     def get(self, request, **kwargs):
         return HttpResponse("EMPTY HTML")
@@ -42,7 +41,18 @@ class DashboardView(View):
     def get(self, request):
         amount_of_recipe = Receipe.objects.all().count()
         amount_of_plan = Plan.objects.all().count()
-        return render(request, "dashboard.html", context={"amount_of_recipe": amount_of_recipe, "amount_of_plan": amount_of_plan})
+        last_plan = Plan.objects.all().order_by("-id")[0]
+        last_plan_days = []
+        for day in last_plan.recipeplan_set.all():
+            if day.day_name_id not in last_plan_days:
+                last_plan_days.append(day.day_name_id)
+        cnx = {
+            "amount_of_recipe": amount_of_recipe,
+            "amount_of_plan": amount_of_plan,
+            "last_plan": last_plan,
+            "last_plan_days": last_plan_days,
+        }
+        return render(request, "dashboard.html", cnx)
 
 
 class RecipeAdd(View):
@@ -55,7 +65,6 @@ class RecipeAdd(View):
         description = request.POST.get("description")
         preparation_time = request.POST.get("preparation_time")
         name_description = request.POST.get("name_description")
-
 
         if not name:
             message = f"Wypełnij poprawnie wszystkie pola"
@@ -77,6 +86,7 @@ class RecipeAdd(View):
         new_recipe = Receipe.objects.create(name=name, ingredients=ingredients, description=description, preparation_time=time_to_preparation, name_description=name_description)
         return redirect("app-views-recipe-list")
 
+
 class RecipeShow(View):
     def get(self, request, id):
         recipe = Receipe.objects.get(pk=id)
@@ -95,7 +105,7 @@ class PlansView(View):
       
 class PlanAdd(View):
     def get(self, request):
-        return render(request,"app-add-schedules.html")
+        return render(request, "app-add-schedules.html")
 
     def post(self, request):
         name = request.POST.get("name")
