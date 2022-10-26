@@ -98,7 +98,18 @@ class PlanAdd(View):
         return render(request, "app-add-schedules.html")
 
     def post(self, request):
-        return HttpResponse("Dalsza część będzie już za chwile")
+        name = request.POST.get("name")
+        description = request.POST.get("description")
+        if not name:
+            message = f"Wypełnij poprawnie wszystkie pola"
+            return render(request, "app-add-schedules.html", {"message": message})
+        if not description:
+            message = f"Wypełnij poprawnie wszystkie pola"
+            return render(request, "app-add-schedules.html", {"message": message})
+
+        new_plan = Plan.objects.create(name=name, description=description)
+        get_id_new_plan = Plan.objects.get(name=name)
+        return redirect(f"/plan/?id>={get_id_new_plan.id}")
 
 
 class PlanAddRecipeView(View):
