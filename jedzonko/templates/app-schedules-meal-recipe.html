@@ -44,7 +44,7 @@
                     Numer posiłku
                 </label>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" value="" id="number"
+                    <input type="number" class="form-control" value="" id="number"
                            placeholder="Numer posiłku">
                 </div>
             </div>
@@ -67,12 +67,12 @@
                 <div class="col-sm-2">
                     <select class="form-control" id="day">
                         {% for day in days %}
-                        <option>{{ day.name }}</option>
+                        <option>{{ day.day_name }}</option>
                         {% endfor %}
                     </select>
                 </div>
             </div>
-        </form>
     </div>
 </div>
+    </form>
 {% endblock content %}
