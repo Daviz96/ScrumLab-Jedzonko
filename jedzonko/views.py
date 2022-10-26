@@ -121,3 +121,6 @@ class PlanAddRecipeView(View):
 
     def post(self, request):
         return render(request, "app-schedules-meal-recipe.html")
+        plans = list(Plan.objects.all())
+        recipes = list(Receipe.objects.all())
+        days = list(DayName.objects.all())
