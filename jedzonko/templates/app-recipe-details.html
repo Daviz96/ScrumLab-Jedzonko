@@ -63,5 +63,11 @@
 
     </div>
 </div>
+ <form action="" method="POST">
+{% csrf_token %}
+     <input type="hidden" name="id_recipe" value="{{ element.id }}">
+     <button type="submit" value="Wyślij" class="btn btn-color rounded-0 pt-0 pb-0 pr-4 pl-4">
+         Polub przepis</button>
+ </form>
 {% endfor %}
 {% endblock content %}
