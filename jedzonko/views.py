@@ -117,10 +117,12 @@ class PlanAddRecipeView(View):
         plans = list(Plan.objects.all())
         recipes = list(Receipe.objects.all())
         days = list(DayName.objects.all())
-        return render(request, "app-schedules-meal-recipe.html", context={"plans": plans, "recipes": recipes, "days": days})
+        return render(request, "app-schedules-meal-recipe.html",
+                      context={"plans": plans, "recipes": recipes, "days": days})
 
     def post(self, request):
-        return render(request, "app-schedules-meal-recipe.html")
         plans = list(Plan.objects.all())
         recipes = list(Receipe.objects.all())
         days = list(DayName.objects.all())
+        return render(request, "app-schedules-meal-recipe.html",
+                      context={"plans": plans, "recipes": recipes, "days": days})
