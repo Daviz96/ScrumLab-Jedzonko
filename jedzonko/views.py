@@ -5,7 +5,7 @@ from django.shortcuts import render
 from .models import Receipe
 from django.shortcuts import render, redirect
 from django.views import View
-from jedzonko.models import Receipe, Plan
+from jedzonko.models import Receipe, Plan, DayName
 from django.http import HttpResponse
 
 
@@ -95,7 +95,7 @@ class PlansView(View):
       
 class PlanAdd(View):
     def get(self, request):
-        return render(request,"app-add-schedules.html")
+        return render(request, "app-add-schedules.html")
 
     def post(self, request):
         return HttpResponse("Dalsza część będzie już za chwile")
@@ -103,7 +103,10 @@ class PlanAdd(View):
 
 class PlanAddRecipeView(View):
     def get(self, request):
-        return render(request, "app-schedules-meal-recipe.html")
+        plans = list(Plan.objects.all())
+        recipes = list(Receipe.objects.all())
+        days = list(DayName.objects.all())
+        return render(request, "app-schedules-meal-recipe.html", context={"plans": plans, "recipes": recipes, "days": days})
 
     def post(self, request):
         return render(request, "app-schedules-meal-recipe.html")

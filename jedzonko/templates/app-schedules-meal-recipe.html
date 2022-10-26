@@ -24,11 +24,9 @@
                 </label>
                 <div class="col-sm-3">
                     <select class="form-control" id="choosePlan">
-                        <option>Mój pierwszy plan</option>
-                        <option>2</option>
-                        <option>3</option>
-                        <option>4</option>
-                        <option>5</option>
+                        {% for plan in plans %}
+                        <option>{{ plan.name }}</option>
+                        {% endfor %}
                     </select>
                 </div>
             </div>
@@ -56,11 +54,9 @@
                 </label>
                 <div class="col-sm-4">
                     <select class="form-control" id="recipie">
-                        <option>Zapiekanka z ziemniakami i brukselką</option>
-                        <option>2</option>
-                        <option>3</option>
-                        <option>4</option>
-                        <option>5</option>
+                        {% for recipe in recipes %}
+                        <option>{{ recipe.name}}</option>
+                        {% endfor %}
                     </select>
                 </div>
             </div>
@@ -70,11 +66,9 @@
                 </label>
                 <div class="col-sm-2">
                     <select class="form-control" id="day">
-                        <option>poniedziałek</option>
-                        <option>2</option>
-                        <option>3</option>
-                        <option>4</option>
-                        <option>5</option>
+                        {% for day in days %}
+                        <option>{{ day.name }}</option>
+                        {% endfor %}
                     </select>
                 </div>
             </div>
