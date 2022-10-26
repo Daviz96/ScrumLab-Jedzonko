@@ -5,7 +5,7 @@ from django.shortcuts import render
 from .models import Receipe
 from django.shortcuts import render, redirect
 from django.views import View
-from jedzonko.models import Receipe, Plan
+from jedzonko.models import Receipe, Plan, DayName
 from django.http import HttpResponse
 
 
@@ -121,3 +121,18 @@ class PlanAdd(View):
         get_id_new_plan = Plan.objects.get(name=name)
         return redirect(f"/plan/?id>={get_id_new_plan.id}")
 
+
+class PlanAddRecipeView(View):
+    def get(self, request):
+        plans = list(Plan.objects.all())
+        recipes = list(Receipe.objects.all())
+        days = list(DayName.objects.all())
+        return render(request, "app-schedules-meal-recipe.html",
+                      context={"plans": plans, "recipes": recipes, "days": days})
+
+    def post(self, request):
+        plans = list(Plan.objects.all())
+        recipes = list(Receipe.objects.all())
+        days = list(DayName.objects.all())
+        return render(request, "app-schedules-meal-recipe.html",
+                      context={"plans": plans, "recipes": recipes, "days": days})
