@@ -36,7 +36,11 @@
                 </div>
                 <div class="m-4 p-4 border-dashed">
                     <h2 class="dashboard-content-title">
+                        {% if msg %}
+                        <span>Ostatnio dodany plan:</span> {{ msg }}
+                        {% else %}
                         <span>Ostatnio dodany plan:</span> {{ last_plan.name }}
+                        {% endif %}
                     </h2>
                     {% for day in last_plan_days %}
                     <table class="table">

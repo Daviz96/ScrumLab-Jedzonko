@@ -40,18 +40,22 @@ class DashboardView(View):
     def get(self, request):
         amount_of_recipe = Recipe.objects.all().count()
         amount_of_plan = Plan.objects.all().count()
-        last_plan = Plan.objects.all().order_by("-id")[0]
-        last_plan_days = []
-        for day in last_plan.recipeplan_set.all():
-            if day.day_name_id not in last_plan_days:
-                last_plan_days.append(day.day_name_id)
-        cnx = {
-            "amount_of_recipe": amount_of_recipe,
-            "amount_of_plan": amount_of_plan,
-            "last_plan": last_plan,
-            "last_plan_days": last_plan_days,
-        }
-        return render(request, "dashboard.html", cnx)
+        if not amount_of_plan > 0:
+            msg = "no plans"
+            return render(request, "dashboard.html", context={"msg": msg})
+        else:
+            last_plan = Plan.objects.all().order_by("-id")[0]
+            last_plan_days = []
+            for day in last_plan.recipeplan_set.all():
+                if day.day_name_id not in last_plan_days:
+                    last_plan_days.append(day.day_name_id)
+            cnx = {
+                "amount_of_recipe": amount_of_recipe,
+                "amount_of_plan": amount_of_plan,
+                "last_plan": last_plan,
+                "last_plan_days": last_plan_days,
+            }
+            return render(request, "dashboard.html", cnx)
 
 
 class RecipeAdd(View):
