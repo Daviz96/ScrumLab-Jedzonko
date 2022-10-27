@@ -148,9 +148,6 @@ class PlanAddRecipeView(View):
         recipe_name = request.POST.get("recipe_name")
         day_name = int(request.POST.get("day_name"))
 
-        new_recipe_plan = RecipePlan.objects.create(meal_name=meal_name, order=order,
-                                                    plan_id=Plan.objects.get(name=plan_name),
-                                                    recipe_id=Recipe.objects.get(name=recipe_name),
-                                                    day_name_id=DayName.objects.get(day_name=day_name))
+        new_recipe_plan = RecipePlan.objects.create(meal_name=meal_name, order=order, plan_id=Plan.objects.get(name=plan_name), recipe_id=Recipe.objects.get(name=recipe_name), day_name_id=DayName.objects.get(day_name=day_name))
 
         return redirect(f"/plan/{Plan.objects.get(name=plan_name).id}")
