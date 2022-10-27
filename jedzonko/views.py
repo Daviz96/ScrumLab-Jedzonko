@@ -133,6 +133,8 @@ class PlanAdd(View):
             message = f"Wypełnij poprawnie wszystkie pola"
             return render(request, "app-add-schedules.html", {"message": message})
 
+        # if plan name exist
+
         new_plan = Plan.objects.create(name=name, description=description)
         get_id_new_plan = Plan.objects.get(name=name)
         return redirect(f"/plan/?id>={get_id_new_plan.id}")
