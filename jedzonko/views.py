@@ -93,14 +93,16 @@ class RecipeShow(View):
 
     def post(self, request, id):
         get_id_recipe = request.POST.get("id_recipe")
-
-        if get_id_recipe is not None:
-            recipe = Recipe.objects.get(pk=get_id_recipe)
+        result_voice = request.POST.get("voice")
+        recipe = Receipe.objects.get(pk=get_id_recipe)
+        if result_voice == "Polub przepis":
             recipe.votes += 1
+            recipe.save()
+        else:
+            recipe.votes -= 1
             recipe.save()
 
         return redirect(f"/recipe/{recipe.id}")
-
 
 
 class PlansView(View):
@@ -141,8 +143,13 @@ class PlanAddRecipeView(View):
                       context={"plans": plans, "recipes": recipes, "days": days})
 
     def post(self, request):
-        plans = list(Plan.objects.all())
-        recipes = list(Recipe.objects.all())
-        days = list(DayName.objects.all())
-        return render(request, "app-schedules-meal-recipe.html",
-                      context={"plans": plans, "recipes": recipes, "days": days})
+
+        plan_name = request.POST.get("plan_name")
+        meal_name = request.POST.get("meal_name")
+        order = request.POST.get("order")
+        recipe_name = request.POST.get("recipe_name")
+        day_name = int(request.POST.get("day_name"))
+
+        new_recipe_plan = RecipePlan.objects.create(meal_name=meal_name, order=order, plan_id=Plan.objects.get(name=plan_name), recipe_id=Recipe.objects.get(name=recipe_name), day_name_id=DayName.objects.get(day_name=day_name))
+
+        return redirect(f"/plan/{Plan.objects.get(name=plan_name).id}")
