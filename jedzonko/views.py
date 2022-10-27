@@ -107,7 +107,7 @@ class PlansView(View):
     def get(self, request):
         datasplan_list = list(Plan.objects.order_by('name'))
         # return render(request, "app-schedules.html", context={"datasplan":datasplan})
-        p = Paginator(datasplan_list, 2)
+        p = Paginator(datasplan_list, 50)
         page = request.GET.get('page')
         plans = p.get_page(page)
         return render(request, "app-schedules.html", context={"plans": plans})
