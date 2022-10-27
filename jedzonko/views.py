@@ -98,7 +98,7 @@ class RecipeShow(View):
     def post(self, request, id):
         get_id_recipe = request.POST.get("id_recipe")
         result_voice = request.POST.get("voice")
-        recipe = Receipe.objects.get(pk=get_id_recipe)
+        recipe = Recipe.objects.get(pk=get_id_recipe)
         if result_voice == "Polub przepis":
             recipe.votes += 1
             recipe.save()
