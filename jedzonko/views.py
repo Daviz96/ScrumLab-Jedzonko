@@ -154,9 +154,3 @@ class PlanAddRecipeView(View):
                                                     day_name_id=DayName.objects.get(day_name=day_name))
 
         return redirect(f"/plan/{Plan.objects.get(name=plan_name).id}")
-
-
-class PlanDetailsView(View):
-    def get(self, request, id):
-        plan = Plan.objects.get(pk=id)
-        return render(request, "app-details-schedules.html", context={"plan": plan})
