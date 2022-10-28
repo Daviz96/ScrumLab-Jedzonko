@@ -1,12 +1,10 @@
 from datetime import datetime
 from random import shuffle
 
-
 from django.shortcuts import render, redirect
 from django.views import View
 from jedzonko.models import Recipe, Plan, DayName, RecipePlan
 from django.http import HttpResponse
-
 
 from django.core.paginator import Paginator
 
@@ -40,22 +38,18 @@ class DashboardView(View):
     def get(self, request):
         amount_of_recipe = Recipe.objects.all().count()
         amount_of_plan = Plan.objects.all().count()
-        if not amount_of_plan > 0:
-            msg = "no plans"
-            return render(request, "dashboard.html", context={"msg": msg})
-        else:
-            last_plan = Plan.objects.all().order_by("-id")[0]
-            last_plan_days = []
-            for day in last_plan.recipeplan_set.all():
-                if day.day_name_id not in last_plan_days:
-                    last_plan_days.append(day.day_name_id)
-            cnx = {
-                "amount_of_recipe": amount_of_recipe,
-                "amount_of_plan": amount_of_plan,
-                "last_plan": last_plan,
-                "last_plan_days": last_plan_days,
-            }
-            return render(request, "dashboard.html", cnx)
+        last_plan = Plan.objects.all().order_by("-id")[0]
+        last_plan_days = []
+        for day in last_plan.recipeplan_set.all():
+            if day.day_name_id not in last_plan_days:
+                last_plan_days.append(day.day_name_id)
+        cnx = {
+            "amount_of_recipe": amount_of_recipe,
+            "amount_of_plan": amount_of_plan,
+            "last_plan": last_plan,
+            "last_plan_days": last_plan_days,
+        }
+        return render(request, "dashboard.html", cnx)
 
 
 class RecipeAdd(View):
@@ -86,7 +80,8 @@ class RecipeAdd(View):
             return render(request, "app-add-recipe.html", {"message": message})
 
         time_to_preparation = int(preparation_time)
-        new_recipe = Recipe.objects.create(name=name, ingredients=ingredients, description=description, preparation_time=time_to_preparation, name_description=name_description)
+        new_recipe = Recipe.objects.create(name=name, ingredients=ingredients, description=description,
+                                           preparation_time=time_to_preparation, name_description=name_description)
         return redirect("app-views-recipe-list")
 
 
@@ -97,13 +92,10 @@ class RecipeShow(View):
 
     def post(self, request, id):
         get_id_recipe = request.POST.get("id_recipe")
-        result_voice = request.POST.get("voice")
-        recipe = Receipe.objects.get(pk=get_id_recipe)
-        if result_voice == "Polub przepis":
+
+        if get_id_recipe is not None:
+            recipe = Recipe.objects.get(pk=get_id_recipe)
             recipe.votes += 1
-            recipe.save()
-        else:
-            recipe.votes -= 1
             recipe.save()
 
         return redirect(f"/recipe/{recipe.id}")
@@ -118,7 +110,7 @@ class PlansView(View):
         plans = p.get_page(page)
         return render(request, "app-schedules.html", context={"plans": plans})
 
-      
+
 class PlanAdd(View):
     def get(self, request):
         return render(request, "app-add-schedules.html")
@@ -154,6 +146,9 @@ class PlanAddRecipeView(View):
         recipe_name = request.POST.get("recipe_name")
         day_name = int(request.POST.get("day_name"))
 
-        new_recipe_plan = RecipePlan.objects.create(meal_name=meal_name, order=order, plan_id=Plan.objects.get(name=plan_name), recipe_id=Recipe.objects.get(name=recipe_name), day_name_id=DayName.objects.get(day_name=day_name))
+        new_recipe_plan = RecipePlan.objects.create(meal_name=meal_name, order=order,
+                                                    plan_id=Plan.objects.get(name=plan_name),
+                                                    recipe_id=Recipe.objects.get(name=recipe_name),
+                                                    day_name_id=DayName.objects.get(day_name=day_name))
 
         return redirect(f"/plan/{Plan.objects.get(name=plan_name).id}")
