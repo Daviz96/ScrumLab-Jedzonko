@@ -159,6 +159,8 @@ class PlanAddRecipeView(View):
 
         return redirect(f"/plan/{Plan.objects.get(name=plan_name).id}")
 
+
+class PlanShow(View):
     def get(self, request, id):
         plan = Plan.objects.get(pk=id)
         recipe_plan = list(RecipePlan.objects.filter(plan_id=plan.id))
