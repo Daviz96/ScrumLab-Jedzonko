@@ -53,19 +53,17 @@ class DashboardView(View):
                 if elem.day_name_id not in last_plan_days:
                     last_plan_days.append(elem.day_name_id)
 
-            print(last_plan.name)
-            print(recipe_plan)
-            print(last_plan_days)
-
             recipes_group_by_day = [[recipe for recipe in list(RecipePlan.objects.filter(plan_id=last_plan.id, day_name_id=day.id))] for day in last_plan_days]
-            print(recipes_group_by_day)
+
             day_recipes = {last_plan_days[i]: recipes_group_by_day[i] for i in range(len(last_plan_days))}
-            print(day_recipes)
+
+            od = collections.OrderedDict(sorted(day_recipes.items(), key=lambda x: (x[0].day_name, x[-1])))
+
             cnx = {
                 "amount_of_recipe": amount_of_recipe,
                 "amount_of_plan": amount_of_plan,
-                "day_recipes": day_recipes,
                 "last_plan": last_plan,
+                "od": od
             }
             return render(request, "dashboard.html", cnx)
 
@@ -194,5 +192,7 @@ class PlanShow(View):
 
         day_recipes = {days[i]: recipes_group_by_day[i] for i in range(len(days))}
 
-        return render(request, "app-details-schedules.html", context={"plan": plan, "day_recipes": day_recipes})
+        od = collections.OrderedDict(sorted(day_recipes.items(), key=lambda x: (x[0].day_name, x[-1])))
+
+        return render(request, "app-details-schedules.html", context={"plan": plan, "od": od})
 
