@@ -9,6 +9,8 @@ from django.core.exceptions import ObjectDoesNotExist
 
 from django.core.paginator import Paginator
 
+import collections
+
 
 class EmptyHtml(View):
     def get(self, request, **kwargs):
@@ -39,18 +41,31 @@ class DashboardView(View):
     def get(self, request):
         amount_of_recipe = Recipe.objects.all().count()
         amount_of_plan = Plan.objects.all().count()
-        last_plan = Plan.objects.all().order_by("-id")[0]
-        last_plan_days = []
-        for day in last_plan.recipeplan_set.all():
-            if day.day_name_id not in last_plan_days:
-                last_plan_days.append(day.day_name_id)
-        cnx = {
-            "amount_of_recipe": amount_of_recipe,
-            "amount_of_plan": amount_of_plan,
-            "last_plan": last_plan,
-            "last_plan_days": last_plan_days,
-        }
-        return render(request, "dashboard.html", cnx)
+        if not amount_of_plan > 0:
+            msg = "no plans"
+            return render(request, "dashboard.html", context={"msg": msg})
+        else:
+            last_plan = Plan.objects.all().order_by("-id")[0]
+            last_plan_days = []
+            recipe_plan = list(RecipePlan.objects.filter(plan_id=last_plan))
+
+            for elem in recipe_plan:
+                if elem.day_name_id not in last_plan_days:
+                    last_plan_days.append(elem.day_name_id)
+
+            recipes_group_by_day = [[recipe for recipe in list(RecipePlan.objects.filter(plan_id=last_plan.id, day_name_id=day.id))] for day in last_plan_days]
+
+            day_recipes = {last_plan_days[i]: recipes_group_by_day[i] for i in range(len(last_plan_days))}
+
+            od = collections.OrderedDict(sorted(day_recipes.items(), key=lambda x: (x[0].day_name, x[-1])))
+
+            cnx = {
+                "amount_of_recipe": amount_of_recipe,
+                "amount_of_plan": amount_of_plan,
+                "last_plan": last_plan,
+                "od": od
+            }
+            return render(request, "dashboard.html", cnx)
 
 
 class RecipeAdd(View):
@@ -177,5 +192,7 @@ class PlanShow(View):
 
         day_recipes = {days[i]: recipes_group_by_day[i] for i in range(len(days))}
 
-        return render(request, "app-details-schedules.html", context={"plan": plan, "day_recipes": day_recipes})
+        od = collections.OrderedDict(sorted(day_recipes.items(), key=lambda x: (x[0].day_name, x[-1])))
+
+        return render(request, "app-details-schedules.html", context={"plan": plan, "od": od})
 
