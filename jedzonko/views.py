@@ -9,6 +9,8 @@ from django.core.exceptions import ObjectDoesNotExist
 
 from django.core.paginator import Paginator
 
+import collections
+
 
 class EmptyHtml(View):
     def get(self, request, **kwargs):
