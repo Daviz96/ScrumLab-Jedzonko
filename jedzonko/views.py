@@ -150,7 +150,7 @@ class PlanAddRecipeView(View):
         meal_name = request.POST.get("meal_name")
         order = request.POST.get("order")
         recipe_name = request.POST.get("recipe_name")
-        day_name = int(request.POST.get("day_name"))
+        day_name = request.POST.get("day_name")
 
         new_recipe_plan = RecipePlan.objects.create(meal_name=meal_name, order=order,
                                                     plan_id=Plan.objects.get(name=plan_name),
@@ -158,3 +158,18 @@ class PlanAddRecipeView(View):
                                                     day_name_id=DayName.objects.get(day_name=day_name))
 
         return redirect(f"/plan/{Plan.objects.get(name=plan_name).id}")
+
+    def get(self, request, id):
+        plan = Plan.objects.get(pk=id)
+        recipe_plan = list(RecipePlan.objects.filter(plan_id=plan.id))
+        days = []
+        for elem in recipe_plan:
+            if elem.day_name_id not in days:
+                days.append(elem.day_name_id)
+
+        recipes_group_by_day = [[recipe for recipe in list(RecipePlan.objects.filter(plan_id=plan.id, day_name_id=day.id))]for day in days]
+
+        day_recipes = {days[i]: recipes_group_by_day[i] for i in range(len(days))}
+
+        return render(request, "app-details-schedules.html", context={"plan": plan, "day_recipes": day_recipes})
+
