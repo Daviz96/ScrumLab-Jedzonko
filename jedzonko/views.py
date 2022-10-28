@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect
 from django.views import View
 from jedzonko.models import Recipe, Plan, DayName, RecipePlan
 from django.http import HttpResponse
+from django.core.exceptions import ObjectDoesNotExist
 
 from django.core.paginator import Paginator
 
@@ -92,13 +93,17 @@ class RecipeShow(View):
 
     def post(self, request, id):
         get_id_recipe = request.POST.get("id_recipe")
-
-        if get_id_recipe is not None:
-            recipe = Recipe.objects.get(pk=get_id_recipe)
+        result_voice = request.POST.get("voice")
+        recipe = Recipe.objects.get(pk=get_id_recipe)
+        if result_voice == "Polub przepis":
             recipe.votes += 1
+            recipe.save()
+        else:
+            recipe.votes -= 1
             recipe.save()
 
         return redirect(f"/recipe/{recipe.id}")
+
 
 
 class PlansView(View):
@@ -124,10 +129,15 @@ class PlanAdd(View):
         if not description:
             message = f"Wypełnij poprawnie wszystkie pola"
             return render(request, "app-add-schedules.html", {"message": message})
-
-        new_plan = Plan.objects.create(name=name, description=description)
-        get_id_new_plan = Plan.objects.get(name=name)
-        return redirect(f"/plan/?id>={get_id_new_plan.id}")
+        try:
+            Plan.objects.get(name=name)
+        except ObjectDoesNotExist:
+            new_plan = Plan.objects.create(name=name, description=description)
+            get_id_new_plan = Plan.objects.get(name=name)
+            return redirect(f"/plan/{get_id_new_plan.id}")
+        else:
+            message = f"Plan juz istnieje"
+            return render(request, "app-add-schedules.html", {"message": message})
 
 
 class PlanAddRecipeView(View):
@@ -144,7 +154,7 @@ class PlanAddRecipeView(View):
         meal_name = request.POST.get("meal_name")
         order = request.POST.get("order")
         recipe_name = request.POST.get("recipe_name")
-        day_name = int(request.POST.get("day_name"))
+        day_name = request.POST.get("day_name")
 
         new_recipe_plan = RecipePlan.objects.create(meal_name=meal_name, order=order,
                                                     plan_id=Plan.objects.get(name=plan_name),
@@ -152,3 +162,20 @@ class PlanAddRecipeView(View):
                                                     day_name_id=DayName.objects.get(day_name=day_name))
 
         return redirect(f"/plan/{Plan.objects.get(name=plan_name).id}")
+
+
+class PlanShow(View):
+    def get(self, request, id):
+        plan = Plan.objects.get(pk=id)
+        recipe_plan = list(RecipePlan.objects.filter(plan_id=plan.id))
+        days = []
+        for elem in recipe_plan:
+            if elem.day_name_id not in days:
+                days.append(elem.day_name_id)
+
+        recipes_group_by_day = [[recipe for recipe in list(RecipePlan.objects.filter(plan_id=plan.id, day_name_id=day.id))]for day in days]
+
+        day_recipes = {days[i]: recipes_group_by_day[i] for i in range(len(days))}
+
+        return render(request, "app-details-schedules.html", context={"plan": plan, "day_recipes": day_recipes})
+
