@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect
 from django.views import View
 from jedzonko.models import Recipe, Plan, DayName, RecipePlan
 from django.http import HttpResponse
+from django.core.exceptions import ObjectDoesNotExist
 
 from django.core.paginator import Paginator
 
@@ -124,10 +125,15 @@ class PlanAdd(View):
         if not description:
             message = f"Wypełnij poprawnie wszystkie pola"
             return render(request, "app-add-schedules.html", {"message": message})
-
-        new_plan = Plan.objects.create(name=name, description=description)
-        get_id_new_plan = Plan.objects.get(name=name)
-        return redirect(f"/plan/?id>={get_id_new_plan.id}")
+        try:
+            Plan.objects.get(name=name)
+        except ObjectDoesNotExist:
+            new_plan = Plan.objects.create(name=name, description=description)
+            get_id_new_plan = Plan.objects.get(name=name)
+            return redirect(f"/plan/{get_id_new_plan.id}")
+        else:
+            message = f"Plan juz istnieje"
+            return render(request, "app-add-schedules.html", {"message": message})
 
 
 class PlanAddRecipeView(View):
